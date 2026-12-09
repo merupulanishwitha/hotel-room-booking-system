@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><title>Login</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><h2>GRAND HOTEL</h2><nav><a href="/">Home</a><a href="/register">Register</a></nav></header>
+<main class="small-card">
+    <h1>Login</h1>
+    {% with messages = get_flashed_messages() %}{% for message in messages %}<p class="message">{{ message }}</p>{% endfor %}{% endwith %}
+    <form method="post">
+        <label>Email</label><input type="email" name="email" required>
+        <label>Password</label><input type="password" name="password" required>
+        <button type="submit">Login</button>
+    </form>
+    <p>New user? <a href="/register">Create an account</a></p>
+</main>
+</body></html>

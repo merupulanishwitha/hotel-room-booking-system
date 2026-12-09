@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><title>My Bookings</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><h2>GRAND HOTEL</h2><nav><a href="/">Home</a><a href="/logout">Logout</a></nav></header>
+<main class="container">
+    <h1>My Bookings</h1>
+    {% with messages = get_flashed_messages() %}{% for message in messages %}<p class="message">{{ message }}</p>{% endfor %}{% endwith %}
+    {% if bookings %}
+    <div class="table-wrap"><table>
+        <tr><th>Room</th><th>Guests</th><th>Check-in</th><th>Check-out</th><th>Total</th><th>Action</th></tr>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking[2] }}</td><td>{{ booking[3] }}</td>
+            <td>{{ booking[4] }}</td><td>{{ booking[5] }}</td>
+            <td>₹{{ booking[6] }}</td>
+            <td><a class="cancel" href="/cancel/{{ booking[0] }}" onclick="return confirm('Cancel this booking?')">Cancel</a></td>
+        </tr>
+        {% endfor %}
+    </table></div>
+    {% else %}
+        <p>You have no bookings yet.</p>
+    {% endif %}
+</main>
+</body></html>

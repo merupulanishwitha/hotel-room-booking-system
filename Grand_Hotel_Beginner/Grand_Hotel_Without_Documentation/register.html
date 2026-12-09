@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><title>Register</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><h2>GRAND HOTEL</h2><nav><a href="/">Home</a><a href="/login">Login</a></nav></header>
+<main class="small-card">
+    <h1>Create Account</h1>
+    {% with messages = get_flashed_messages() %}{% for message in messages %}<p class="message">{{ message }}</p>{% endfor %}{% endwith %}
+    <form method="post">
+        <label>Name</label><input type="text" name="name" required>
+        <label>Email</label><input type="email" name="email" required>
+        <label>Password (at least 6 characters)</label><input type="password" name="password" minlength="6" required>
+        <button type="submit">Register</button>
+    </form>
+    <p>Already registered? <a href="/login">Login</a></p>
+</main>
+</body></html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grand Hotel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+    <h2>GRAND HOTEL</h2>
+    <nav>
+        <a href="/">Home</a>
+        {% if user %}
+            <a href="/bookings">My Bookings</a>
+            <span>Hello, {{ user }}</span>
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <p>WELCOME TO GRAND HOTEL</p>
+        <h1>Relax. Stay. Enjoy.</h1>
+        <p>Choose your room and book your comfortable stay.</p>
+    </section>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}<p class="message">{{ message }}</p>{% endfor %}
+    {% endwith %}
+
+    <h2>Check Room Availability</h2>
+    <form class="date-form" action="/" method="get">
+        <label>Check-in <input type="date" name="check_in" min="{{ today }}" value="{{ check_in }}" required></label>
+        <label>Check-out <input type="date" name="check_out" min="{{ today }}" value="{{ check_out }}" required></label>
+        <button>Check Rooms</button>
+    </form>
+
+    <div class="rooms">
+        {% for room in rooms %}
+        <div class="room-card">
+            <h3>{{ room.name }} Room</h3>
+            <p>Rooms: {{ room.total }}</p>
+            <p>Available: <b>{{ room.available }}</b></p>
+            <p>Maximum guests: {{ room.guests }}</p>
+            <p>Price per day: <b>₹{{ room.price }}</b></p>
+            {% if room.available > 0 %}
+                <p class="available">AVAILABLE</p>
+            {% else %}
+                <p class="full">ROOMS FULL</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <section class="form-card">
+        <h2>Book Your Room</h2>
+        <form action="/book" method="post">
+            <label>Check-in date</label>
+            <input type="date" name="check_in" min="{{ today }}" value="{{ check_in }}" required>
+            <label>Check-out date</label>
+            <input type="date" name="check_out" min="{{ today }}" value="{{ check_out }}" required>
+
+            <label>Room type</label>
+            <select name="room" required>
+                <option value="">Select a room</option>
+                {% for room in rooms %}
+                    <option value="{{ room.name }}" {% if room.available == 0 %}disabled{% endif %}>
+                        {{ room.name }} - ₹{{ room.price }} per day
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Number of guests</label>
+            <input type="number" name="guests" min="1" max="5" value="1" required>
+            <button type="submit">Book Now</button>
+        </form>
+        <p class="hint">Login or register before booking. Total price = price per day × number of days.</p>
+    </section>
+</main>
+<footer>GRAND HOTEL | Thank you for visiting</footer>
+</body>
+</html>
